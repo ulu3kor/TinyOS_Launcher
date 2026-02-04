@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.evlauncher">
+
+    <application
+        android:allowBackup="false"
+        android:label="EV Launcher"
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+
+        <!-- ========================= -->
+        <!-- HOME : EV MAIN SCREEN -->
+        <!-- ========================= -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:stateNotNeeded="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <!-- EVLauncher is HOME -->
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <!-- DEBUG ONLY (REMOVE IN PROD) -->
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ========================= -->
+        <!-- SYSTEMUI APP DRAWER ENTRY -->
+        <!-- ========================= -->
+        <activity
+            android:name=".EvAppDrawerActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <!-- SystemUI App Drawer button -->
+                <category android:name="android.intent.category.APP_GRID" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- ========================= -->
+        <!-- APP GRID UI (EXPLICIT ONLY) -->
+        <!-- ========================= -->
+        <activity
+            android:name=".AppGridActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true" />
+
+    </application>
+
+</manifest>
